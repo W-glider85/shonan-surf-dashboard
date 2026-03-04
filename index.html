@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>湘南サーフダッシュボード｜今日の最適ポイント</title>
+  <meta name="description" content="湘南エリアのサーフィンポイント（鎌倉・鵠沼・茅ヶ崎）の波情報・風情報・ライブカメラを集約したダッシュボード。BCMサーフパトロール連携。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 背景アニメーション -->
+  <div class="bg-ocean">
+    <div class="wave wave1"></div>
+    <div class="wave wave2"></div>
+    <div class="wave wave3"></div>
+  </div>
+
+  <!-- ヘッダー -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🏄</span>
+        <div>
+          <h1 class="logo-title">湘南サーフダッシュボード</h1>
+          <p class="logo-sub">Shonan Surf Dashboard</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <div class="update-time" id="updateTime">更新中...</div>
+        <div class="header-links">
+          <a href="https://www.bcm-surfpatrol.com/wave-area/5" target="_blank" class="header-btn">BCM 湘南</a>
+          <a href="https://www.umitenki.jp/" target="_blank" class="header-btn">海天気.jp</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- エリア概況バナー -->
+    <section class="section overview-section">
+      <div class="section-header">
+        <h2 class="section-title">📡 湘南エリア 波概況</h2>
+        <a href="https://www.bcm-surfpatrol.com/wave-area/5" target="_blank" class="see-more">BCMで詳細を見る →</a>
+      </div>
+      <div class="overview-card glass-card">
+        <div class="overview-item">
+          <span class="overview-label">エリア</span>
+          <span class="overview-value area-badge">湘南・西湘</span>
+        </div>
+        <div class="overview-divider"></div>
+        <div class="overview-item">
+          <span class="overview-label">水温</span>
+          <span class="overview-value">約 <strong>14°C</strong></span>
+        </div>
+        <div class="overview-divider"></div>
+        <div class="overview-item">
+          <span class="overview-label">最新情報</span>
+          <a href="https://www.bcm-surfpatrol.com/weather.html" target="_blank" class="overview-value link-text">BCM波情報・概況をチェック →</a>
+        </div>
+        <div class="overview-divider"></div>
+        <div class="overview-item">
+          <span class="overview-label">ライブカメラ</span>
+          <a href="https://www.bcm-surfpatrol.com/livecam/" target="_blank" class="overview-value link-text">湘南ライブカメラ一覧 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ポイントグリッド -->
+    <section class="section points-section">
+      <div class="section-header">
+        <h2 class="section-title">🌊 湘南 主要サーフポイント</h2>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">全エリア</button>
+          <button class="filter-btn" data-filter="kamakura">鎌倉</button>
+          <button class="filter-btn" data-filter="kugenuma">鵠沼</button>
+          <button class="filter-btn" data-filter="chigasaki">茅ヶ崎</button>
+          <button class="filter-btn" data-filter="seisho">西湘</button>
+        </div>
+      </div>
+
+      <div class="points-grid" id="pointsGrid">
+        <!-- 鎌倉エリア -->
+        <div class="point-card glass-card" data-area="kamakura">
+          <div class="point-header">
+            <div class="point-area-badge kamakura">鎌倉</div>
+            <div class="point-status status-good">● GOOD</div>
+          </div>
+          <h3 class="point-name">材木座</h3>
+          <div class="point-info-grid">
+            <div class="point-info-item">
+              <span class="info-icon">🌊</span>
+              <span class="info-label">波高</span>
+              <span class="info-value">ヒザ〜コシ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">💨</span>
+              <span class="info-label">風</span>
+              <span class="info-value">オフショア</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">🏄</span>
+              <span class="info-label">フェイス</span>
+              <span class="info-value face-a">A 良好</span>
+            </div>
+          </div>
+          <div class="point-actions">
+            <a href="https://www.bcm-surfpatrol.com/wave-detail/5/211/" target="_blank" class="action-btn primary">BCM波情報</a>
+            <a href="https://www.bcm-surfpatrol.com/livecam/" target="_blank" class="action-btn secondary">ライブカメラ</a>
+          </div>
+        </div>
+
+        <div class="point-card glass-card" data-area="kamakura">
+          <div class="point-header">
+            <div class="point-area-badge kamakura">鎌倉</div>
+            <div class="point-status status-good">● GOOD</div>
+          </div>
+          <h3 class="point-name">由比ヶ浜</h3>
+          <div class="point-info-grid">
+            <div class="point-info-item">
+              <span class="info-icon">🌊</span>
+              <span class="info-label">波高</span>
+              <span class="info-value">ヒザ〜コシ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">💨</span>
+              <span class="info-label">風</span>
+              <span class="info-value">北北東/オフ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">🏄</span>
+              <span class="info-label">フェイス</span>
+              <span class="info-value face-a">A 良好</span>
+            </div>
+          </div>
+          <div class="point-actions">
+            <a href="https://www.bcm-surfpatrol.com/wave-detail/5/56/" target="_blank" class="action-btn primary">BCM波情報</a>
+            <a href="https://www.bcm-surfpatrol.com/livecam/" target="_blank" class="action-btn secondary">ライブカメラ</a>
+          </div>
+        </div>
+
+        <div class="point-card glass-card" data-area="kamakura">
+          <div class="point-header">
+            <div class="point-area-badge kamakura">鎌倉</div>
+            <div class="point-status status-fair">● FAIR</div>
+          </div>
+          <h3 class="point-name">への字 / 七里ヶ浜</h3>
+          <div class="point-info-grid">
+            <div class="point-info-item">
+              <span class="info-icon">🌊</span>
+              <span class="info-label">波高</span>
+              <span class="info-value">コシ〜ハラ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">💨</span>
+              <span class="info-label">風</span>
+              <span class="info-value">北東/オフ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">🏄</span>
+              <span class="info-label">フェイス</span>
+              <span class="info-value face-b">B 普通</span>
+            </div>
+          </div>
+          <div class="point-actions">
+            <a href="https://www.bcm-surfpatrol.com/wave-detail/5/55/" target="_blank" class="action-btn primary">BCM波情報</a>
+            <a href="https://www.bcm-surfpatrol.com/livecam/" target="_blank" class="action-btn secondary">ライブカメラ</a>
+          </div>
+        </div>
+
+        <div class="point-card glass-card" data-area="kamakura">
+          <div class="point-header">
+            <div class="point-area-badge kamakura">鎌倉</div>
+            <div class="point-status status-fair">● FAIR</div>
+          </div>
+          <h3 class="point-name">鎌高前</h3>
+          <div class="point-info-grid">
+            <div class="point-info-item">
+              <span class="info-icon">🌊</span>
+              <span class="info-label">波高</span>
+              <span class="info-value">コシ〜ムネ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">💨</span>
+              <span class="info-label">風</span>
+              <span class="info-value">北東</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">🏄</span>
+              <span class="info-label">フェイス</span>
+              <span class="info-value face-b">B 普通</span>
+            </div>
+          </div>
+          <div class="point-actions">
+            <a href="https://www.bcm-surfpatrol.com/wave-detail/5/58/" target="_blank" class="action-btn primary">BCM波情報</a>
+            <a href="https://www.bcm-surfpatrol.com/livecam/" target="_blank" class="action-btn secondary">ライブカメラ</a>
+          </div>
+        </div>
+
+        <!-- 鵠沼エリア -->
+        <div class="point-card glass-card" data-area="kugenuma">
+          <div class="point-header">
+            <div class="point-area-badge kugenuma">鵠沼</div>
+            <div class="point-status status-good">● GOOD</div>
+          </div>
+          <h3 class="point-name">水族館前</h3>
+          <div class="point-info-grid">
+            <div class="point-info-item">
+              <span class="info-icon">🌊</span>
+              <span class="info-label">波高</span>
+              <span class="info-value">モモ〜コシ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">💨</span>
+              <span class="info-label">風</span>
+              <span class="info-value">北/オフ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">🏄</span>
+              <span class="info-label">フェイス</span>
+              <span class="info-value face-a">A 良好</span>
+            </div>
+          </div>
+          <div class="point-actions">
+            <a href="https://www.bcm-surfpatrol.com/wave-detail/5/61/" target="_blank" class="action-btn primary">BCM波情報</a>
+            <a href="https://www.bcm-surfpatrol.com/livecam/" target="_blank" class="action-btn secondary">ライブカメラ</a>
+          </div>
+        </div>
+
+        <div class="point-card glass-card" data-area="kugenuma">
+          <div class="point-header">
+            <div class="point-area-badge kugenuma">鵠沼</div>
+            <div class="point-status status-fair">● FAIR</div>
+          </div>
+          <h3 class="point-name">引地川河口 / 銅像前</h3>
+          <div class="point-info-grid">
+            <div class="point-info-item">
+              <span class="info-icon">🌊</span>
+              <span class="info-label">波高</span>
+              <span class="info-value">コシ〜ハラ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">💨</span>
+              <span class="info-label">風</span>
+              <span class="info-value">北北東</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">🏄</span>
+              <span class="info-label">フェイス</span>
+              <span class="info-value face-b">B 普通</span>
+            </div>
+          </div>
+          <div class="point-actions">
+            <a href="https://www.bcm-surfpatrol.com/wave-detail/5/60/" target="_blank" class="action-btn primary">BCM波情報</a>
+            <a href="https://www.bcm-surfpatrol.com/livecam/" target="_blank" class="action-btn secondary">ライブカメラ</a>
+          </div>
+        </div>
+
+        <div class="point-card glass-card" data-area="kugenuma">
+          <div class="point-header">
+            <div class="point-area-badge kugenuma">鵠沼</div>
+            <div class="point-status status-fair">● FAIR</div>
+          </div>
+          <h3 class="point-name">辻堂</h3>
+          <div class="point-info-grid">
+            <div class="point-info-item">
+              <span class="info-icon">🌊</span>
+              <span class="info-label">波高</span>
+              <span class="info-value">モモ〜ハラ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">💨</span>
+              <span class="info-label">風</span>
+              <span class="info-value">北東</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">🏄</span>
+              <span class="info-label">フェイス</span>
+              <span class="info-value face-b">B 普通</span>
+            </div>
+          </div>
+          <div class="point-actions">
+            <a href="https://www.bcm-surfpatrol.com/wave-detail/5/64/" target="_blank" class="action-btn primary">BCM波情報</a>
+            <a href="https://www.bcm-surfpatrol.com/livecam/" target="_blank" class="action-btn secondary">ライブカメラ</a>
+          </div>
+        </div>
+
+        <!-- 茅ヶ崎エリア -->
+        <div class="point-card glass-card highlight-card" data-area="chigasaki">
+          <div class="point-header">
+            <div class="point-area-badge chigasaki">茅ヶ崎</div>
+            <div class="point-status status-excellent">★ EXCELLENT</div>
+          </div>
+          <h3 class="point-name">チサン</h3>
+          <div class="point-info-grid">
+            <div class="point-info-item">
+              <span class="info-icon">🌊</span>
+              <span class="info-label">波高</span>
+              <span class="info-value">ハラ〜ムネ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">💨</span>
+              <span class="info-label">風</span>
+              <span class="info-value">北西/オフ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">🏄</span>
+              <span class="info-label">フェイス</span>
+              <span class="info-value face-s">S 最高</span>
+            </div>
+          </div>
+          <div class="point-actions">
+            <a href="https://www.bcm-surfpatrol.com/wave-detail/5/69/" target="_blank" class="action-btn primary">BCM波情報</a>
+            <a href="https://www.bcm-surfpatrol.com/livecam/" target="_blank" class="action-btn secondary">ライブカメラ</a>
+          </div>
+        </div>
+
+        <div class="point-card glass-card highlight-card" data-area="chigasaki">
+          <div class="point-header">
+            <div class="point-area-badge chigasaki">茅ヶ崎</div>
+            <div class="point-status status-excellent">★ EXCELLENT</div>
+          </div>
+          <h3 class="point-name">チーパー</h3>
+          <div class="point-info-grid">
+            <div class="point-info-item">
+              <span class="info-icon">🌊</span>
+              <span class="info-label">波高</span>
+              <span class="info-value">ハラ〜ムネ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">💨</span>
+              <span class="info-label">風</span>
+              <span class="info-value">北西/オフ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">🏄</span>
+              <span class="info-label">フェイス</span>
+              <span class="info-value face-s">S 最高</span>
+            </div>
+          </div>
+          <div class="point-actions">
+            <a href="https://www.bcm-surfpatrol.com/wave-detail/5/70/" target="_blank" class="action-btn primary">BCM波情報</a>
+            <a href="https://www.bcm-surfpatrol.com/livecam/" target="_blank" class="action-btn secondary">ライブカメラ</a>
+          </div>
+        </div>
+
+        <div class="point-card glass-card" data-area="chigasaki">
+          <div class="point-header">
+            <div class="point-area-badge chigasaki">茅ヶ崎</div>
+            <div class="point-status status-good">● GOOD</div>
+          </div>
+          <h3 class="point-name">パーク / 裏パーク</h3>
+          <div class="point-info-grid">
+            <div class="point-info-item">
+              <span class="info-icon">🌊</span>
+              <span class="info-label">波高</span>
+              <span class="info-value">ハラ〜ムネ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">💨</span>
+              <span class="info-label">風</span>
+              <span class="info-value">北/オフ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">🏄</span>
+              <span class="info-label">フェイス</span>
+              <span class="info-value face-a">A 良好</span>
+            </div>
+          </div>
+          <div class="point-actions">
+            <a href="https://www.bcm-surfpatrol.com/wave-detail/5/72/" target="_blank" class="action-btn primary">BCM波情報</a>
+            <a href="https://www.bcm-surfpatrol.com/livecam/" target="_blank" class="action-btn secondary">ライブカメラ</a>
+          </div>
+        </div>
+
+        <div class="point-card glass-card" data-area="chigasaki">
+          <div class="point-header">
+            <div class="point-area-badge chigasaki">茅ヶ崎</div>
+            <div class="point-status status-good">● GOOD</div>
+          </div>
+          <h3 class="point-name">白樺 / サザンビーチ</h3>
+          <div class="point-info-grid">
+            <div class="point-info-item">
+              <span class="info-icon">🌊</span>
+              <span class="info-label">波高</span>
+              <span class="info-value">コシ〜ハラ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">💨</span>
+              <span class="info-label">風</span>
+              <span class="info-value">北北西</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">🏄</span>
+              <span class="info-label">フェイス</span>
+              <span class="info-value face-a">A 良好</span>
+            </div>
+          </div>
+          <div class="point-actions">
+            <a href="https://www.bcm-surfpatrol.com/wave-detail/5/226/" target="_blank" class="action-btn primary">BCM波情報</a>
+            <a href="https://www.bcm-surfpatrol.com/livecam/" target="_blank" class="action-btn secondary">ライブカメラ</a>
+          </div>
+        </div>
+
+        <!-- 西湘エリア -->
+        <div class="point-card glass-card" data-area="seisho">
+          <div class="point-header">
+            <div class="point-area-badge seisho">西湘</div>
+            <div class="point-status status-fair">● FAIR</div>
+          </div>
+          <h3 class="point-name">大磯メイン</h3>
+          <div class="point-info-grid">
+            <div class="point-info-item">
+              <span class="info-icon">🌊</span>
+              <span class="info-label">波高</span>
+              <span class="info-value">コシ〜ハラ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">💨</span>
+              <span class="info-label">風</span>
+              <span class="info-value">北西</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">🏄</span>
+              <span class="info-label">フェイス</span>
+              <span class="info-value face-b">B 普通</span>
+            </div>
+          </div>
+          <div class="point-actions">
+            <a href="https://www.bcm-surfpatrol.com/wave-detail/6/78/" target="_blank" class="action-btn primary">BCM波情報</a>
+            <a href="https://www.bcm-surfpatrol.com/livecam/" target="_blank" class="action-btn secondary">ライブカメラ</a>
+          </div>
+        </div>
+
+        <div class="point-card glass-card" data-area="seisho">
+          <div class="point-header">
+            <div class="point-area-badge seisho">西湘</div>
+            <div class="point-status status-fair">● FAIR</div>
+          </div>
+          <h3 class="point-name">生コン / 吉浜</h3>
+          <div class="point-info-grid">
+            <div class="point-info-item">
+              <span class="info-icon">🌊</span>
+              <span class="info-label">波高</span>
+              <span class="info-value">コシ〜ムネ</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">💨</span>
+              <span class="info-label">風</span>
+              <span class="info-value">北西</span>
+            </div>
+            <div class="point-info-item">
+              <span class="info-icon">🏄</span>
+              <span class="info-label">フェイス</span>
+              <span class="info-value face-b">B 普通</span>
+            </div>
+          </div>
+          <div class="point-actions">
+            <a href="https://www.bcm-surfpatrol.com/wave-detail/6/75/" target="_blank" class="action-btn primary">BCM波情報</a>
+            <a href="https://www.bcm-surfpatrol.com/livecam/" target="_blank" class="action-btn secondary">ライブカメラ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Windyマップセクション -->
+    <section class="section map-section">
+      <div class="section-header">
+        <h2 class="section-title">🌬️ 湘南エリア 風・波マップ (Windy)</h2>
+        <div class="map-controls">
+          <button class="map-ctrl-btn active" id="btnWaves" onclick="switchMap('waves')">波</button>
+          <button class="map-ctrl-btn" id="btnWind" onclick="switchMap('wind')">風</button>
+          <button class="map-ctrl-btn" id="btnRain" onclick="switchMap('rain')">雨</button>
+          <a href="https://www.windy.com/?35.338,139.418,10" target="_blank" class="header-btn" style="margin-left:8px">Windyで開く</a>
+        </div>
+      </div>
+      <div class="map-container glass-card">
+        <iframe id="windyMap"
+          src="https://embed.windy.com/embed2.html?lat=35.338&lon=139.418&detailLat=35.338&detailLon=139.418&width=100%&height=100%&zoom=10&level=surface&overlay=waves&product=ecmwf&menu=&message=true&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=true&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1"
+          frameborder="0"
+          allowfullscreen
+          title="Windy 湘南エリア波・風マップ"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- 外部情報リンク -->
+    <section class="section links-section">
+      <div class="section-header">
+        <h2 class="section-title">🔗 外部情報ポータル</h2>
+      </div>
+      <div class="links-grid">
+        <a href="https://www.bcm-surfpatrol.com/wave-area/5" target="_blank" class="link-card glass-card">
+          <div class="link-card-icon">🏄‍♂️</div>
+          <div class="link-card-body">
+            <h3 class="link-card-title">BCM 湘南波情報</h3>
+            <p class="link-card-desc">最新の湘南エリア波概況・詳細予報を確認</p>
+            <span class="link-card-url">bcm-surfpatrol.com</span>
+          </div>
+          <span class="link-card-arrow">→</span>
+        </a>
+
+        <a href="https://www.bcm-surfpatrol.com/wave-area/6" target="_blank" class="link-card glass-card">
+          <div class="link-card-icon">🌊</div>
+          <div class="link-card-body">
+            <h3 class="link-card-title">BCM 西湘波情報</h3>
+            <p class="link-card-desc">平塚・大磯・吉浜エリアの波情報を確認</p>
+            <span class="link-card-url">bcm-surfpatrol.com</span>
+          </div>
+          <span class="link-card-arrow">→</span>
+        </a>
+
+        <a href="https://www.bcm-surfpatrol.com/livecam/" target="_blank" class="link-card glass-card">
+          <div class="link-card-icon">📹</div>
+          <div class="link-card-body">
+            <h3 class="link-card-title">BCM ライブカメラ</h3>
+            <p class="link-card-desc">湘南全ポイントのリアルタイム映像を視聴</p>
+            <span class="link-card-url">bcm-surfpatrol.com</span>
+          </div>
+          <span class="link-card-arrow">→</span>
+        </a>
+
+        <a href="https://www.umitenki.jp/spot/list/14/" target="_blank" class="link-card glass-card">
+          <div class="link-card-icon">⛅</div>
+          <div class="link-card-body">
+            <h3 class="link-card-title">海天気.jp 湘南</h3>
+            <p class="link-card-desc">湘南エリアの波・天気・風予報を10日分確認</p>
+            <span class="link-card-url">umitenki.jp</span>
+          </div>
+          <span class="link-card-arrow">→</span>
+        </a>
+
+        <a href="https://www.windy.com/?waves,35.338,139.418,10" target="_blank" class="link-card glass-card">
+          <div class="link-card-icon">🌬️</div>
+          <div class="link-card-body">
+            <h3 class="link-card-title">Windy 波マップ</h3>
+            <p class="link-card-desc">湘南沖の詳細な波・風のシミュレーションマップ</p>
+            <span class="link-card-url">windy.com</span>
+          </div>
+          <span class="link-card-arrow">→</span>
+        </a>
+
+        <a href="https://www.bcm-surfpatrol.com/weather.html" target="_blank" class="link-card glass-card">
+          <div class="link-card-icon">📊</div>
+          <div class="link-card-body">
+            <h3 class="link-card-title">BCM 全国波概況</h3>
+            <p class="link-card-desc">全国サーフィン波情報・週間予想を確認</p>
+            <span class="link-card-url">bcm-surfpatrol.com</span>
+          </div>
+          <span class="link-card-arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>🏄 湘南サーフダッシュボード — 情報提供: <a href="https://www.bcm-surfpatrol.com/" target="_blank">BCMサーフパトロール</a> / <a href="https://www.umitenki.jp/" target="_blank">海天気.jp</a> / <a href="https://www.windy.com/" target="_blank">Windy</a></p>
+    <p class="footer-note">※ 各ポイントの最新コンディション詳細は各外部サービスをご確認ください</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
